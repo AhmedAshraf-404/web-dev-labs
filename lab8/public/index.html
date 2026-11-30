@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini-Twitter | Lab 8</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Mini-Twitter</h1>
+    <p>CSE343 Lab 8 &middot; Express REST API &middot; Ahmed Ashraf Ali Ibrahim (24p0405)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">New post</h2>
+      <form id="post-form">
+        <input type="hidden" id="edit-id" />
+        <input id="title" placeholder="Title" required />
+        <textarea id="content" placeholder="What's happening?" rows="3" required></textarea>
+        <div class="row">
+          <button type="submit" id="submit-btn">Post</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Find a post by id</h2>
+      </div>
+      <form id="find-form" class="row">
+        <input id="find-id" type="number" min="1" placeholder="Post id" required />
+        <button type="submit">GET /posts/:id</button>
+      </form>
+      <pre id="find-result" hidden></pre>
+    </section>
+
+    <section>
+      <div class="row between">
+        <h2>Feed <span id="count" class="muted"></span></h2>
+        <button id="refresh-btn" class="secondary">Refresh</button>
+      </div>
+      <div id="feed"></div>
+    </section>
+
+    <section class="card">
+      <h2>Request log</h2>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

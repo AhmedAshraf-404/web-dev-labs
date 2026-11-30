@@ -1,0 +1,14 @@
+{
+  "name": "lab8-mini-twitter",
+  "version": "1.0.0",
+  "description": "CSE343 Lab 8 - Mini-Twitter REST API with Node.js and Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Ahmed Ashraf Ali Ibrahim (24p0405)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
