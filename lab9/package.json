@@ -1,0 +1,17 @@
+{
+  "name": "lab9-course-api",
+  "version": "1.0.0",
+  "description": "CSE343 Lab 9 - Course Management API with Express, MongoDB (Mongoose) and Routers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "author": "Ahmed Ashraf Ali Ibrahim (24p0405)",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.0"
+  }
+}

@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #1c1d1f; }
+header { background: #1c1d1f; color: #fff; padding: 20px 24px; }
+header h1 { margin: 0 0 4px; font-size: 26px; }
+header p { margin: 0; color: #b4b6bb; font-size: 14px; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 8px 0 2px; }
+.card { background: #fff; border: 1px solid #dfe0e3; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.between { justify-content: space-between; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+label { display: block; font-size: 13px; font-weight: 600; color: #4b4d52; }
+.toolbar label { display: flex; }
+input, textarea, select { width: 100%; font: inherit; font-weight: normal; padding: 8px 10px; border: 1px solid #c8cacf; border-radius: 6px; margin: 4px 0 10px; background: #fff; }
+.toolbar select { width: auto; margin: 0; }
+button { font: inherit; font-weight: 600; background: #a435f0; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+button.secondary { background: #e9e9ec; color: #1c1d1f; }
+button.danger { background: #d92d20; }
+button.small { padding: 5px 12px; font-size: 13px; }
+.courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+.course { margin: 0; display: flex; flex-direction: column; }
+.course p { margin: 4px 0; font-size: 14px; }
+.tag { align-self: flex-start; background: #f3e8fd; color: #7a1fc2; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.stats { margin-top: auto; padding-top: 8px; font-size: 14px; }
+.price { font-size: 16px; }
+.id { font-family: ui-monospace, Consolas, monospace; font-size: 11px !important; color: #8a8c91; }
+.actions { margin-top: 8px; }
+.muted { color: #6a6f73; font-weight: normal; }
+.error { color: #d92d20; font-size: 13px; }
+#log { list-style: none; padding: 0; margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+#log li { padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+.method { display: inline-block; width: 64px; font-weight: 700; }
+.GET { color: #12a150; } .POST { color: #d48806; } .PUT { color: #1677ff; } .PATCH { color: #7a1fc2; } .DELETE { color: #d92d20; }
+.status { float: right; font-weight: 700; }
+.s2 { color: #12a150; } .s4, .s5 { color: #d92d20; }
