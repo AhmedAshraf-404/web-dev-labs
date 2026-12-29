@@ -1,0 +1,94 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 398B done
+#1 DONE 0.0s
+
+#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 6.29MB / 15.19MB 0.2s
+#4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.3s done
+#4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
+#4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.2s done
+#4 DONE 0.4s
+
+#5 [auth] library/node:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 0.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 144B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 224.32kB done
+#8 DONE 0.0s
+
+#9 [1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#9 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#9 sha256:b010ad9adf5f04721b3d939e2f79006fb3dd308516cd46b158ea4a160e6b619b 443B / 443B 0.1s done
+#9 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 0B / 1.26MB 0.2s
+#9 sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 1.26MB / 1.26MB 0.2s done
+#9 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 0B / 56.41MB 0.2s
+#9 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 0.2s done
+#9 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 26.21MB / 56.41MB 0.3s
+#9 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done
+#9 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 56.41MB / 56.41MB 0.6s
+#9 sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 56.41MB / 56.41MB 0.7s done
+#9 extracting sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae
+#9 extracting sha256:25ad975b7712601868a3a575df797d4f90fd9a626aae8f4696e85363030992ae 0.8s done
+#9 DONE 1.6s
+
+#9 [1/5] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#9 extracting sha256:34f7e5454db8005f1bf9cb55b9ae2c677913e09b69ffe9ff96b079a45ccc01ec 0.0s done
+#9 extracting sha256:b010ad9adf5f04721b3d939e2f79006fb3dd308516cd46b158ea4a160e6b619b done
+#9 DONE 1.6s
+
+#10 [2/5] WORKDIR /usr/src/app
+#10 DONE 1.0s
+
+#11 [3/5] COPY package*.json ./
+#11 DONE 0.0s
+
+#12 [4/5] RUN npm ci --omit=dev
+#12 1.692 
+#12 1.692 added 89 packages, and audited 90 packages in 2s
+#12 1.692 
+#12 1.692 20 packages are looking for funding
+#12 1.692   run `npm fund` for details
+#12 1.708 
+#12 1.708 2 critical severity vulnerabilities
+#12 1.708 
+#12 1.708 To address all issues (including breaking changes), run:
+#12 1.708   npm audit fix --force
+#12 1.708 
+#12 1.708 Run `npm audit` for details.
+#12 1.709 npm notice
+#12 1.709 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#12 1.709 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#12 1.709 npm notice To update run: npm install -g npm@12.2.3
+#12 1.709 npm notice
+#12 DONE 2.0s
+
+#13 [5/5] COPY . .
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.7s done
+#14 exporting manifest sha256:3db292b09def4b5a5bc4279912b73d9e87380a6ae271f30ac8ce9606f5f13e2b done
+#14 exporting config sha256:9711552ce94eb8eaff42d3af73d5ed7b0c43f1ba03a6cdaa6fbfb4ac1e41ebc0 done
+#14 exporting attestation manifest sha256:54d6c5b183f64c6e161c5f2cd326a648628b2aa83ecdfbb313e19d89fbdd9fe3 done
+#14 exporting manifest list sha256:c465c39048cf4d263d4e998a4aac33491165cf7c18f5a8d56e162200e0a91922 done
+#14 naming to docker.io/library/course-api:latest done
+#14 unpacking to docker.io/library/course-api:latest
+#14 unpacking to docker.io/library/course-api:latest 0.3s done
+#14 DONE 1.0s
