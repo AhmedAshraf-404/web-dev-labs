@@ -1,0 +1,44 @@
+name: Lab 10 evidence
+on:
+  push:
+    branches: [lab10-evidence]
+permissions:
+  contents: write
+jobs:
+  run:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: lab10 } }
+    steps:
+      - uses: actions/checkout@v6
+      - name: docker run
+        run: |
+          mkdir -p ../ev
+          exec > >(tee ../ev/run.txt) 2>&1
+          docker --version
+          docker build --progress=plain -t course-api . 2>&1 | tee ../ev/build.txt
+          docker run -d --name db -p 27017:27017 mongo:8 >/dev/null; sleep 8
+          printf 'PORT=5000\nMONGO_URI=mongodb://host.docker.internal:27017/course-api\n' > .env
+          echo '--- run'; docker run -d --name api --add-host host.docker.internal:host-gateway --env-file .env -p 5000:5000 course-api
+          sleep 4; echo '--- ps'; docker ps
+          echo '--- images'; docker images course-api
+          echo '--- health'; curl -sS -i http://localhost:5000/api/health; echo
+          echo '--- logs'; docker logs api
+          echo '--- user'; docker exec api whoami
+          echo '--- nouri'; docker run --rm course-api || true
+          docker rm -f api db
+      - name: compose
+        run: |
+          exec > >(tee ../ev/compose.txt) 2>&1
+          docker compose up --build --detach --wait
+          echo '--- ps'; docker compose ps
+          echo '--- seed'; docker compose exec -T api node seed.js
+          sleep 2
+          google-chrome --headless=new --window-size=1100,1150 --virtual-time-budget=5000 --screenshot=../ev/app.png http://localhost:5000 2>/dev/null
+          google-chrome --headless=new --window-size=800,160 --screenshot=../ev/health.png http://localhost:5000/api/health 2>/dev/null
+          docker compose down; docker compose up -d --wait
+          echo '--- persisted'; curl -sS --retry 5 --retry-all-errors http://localhost:5000/api/courses | python3 -c 'import json,sys; print(len(json.load(sys.stdin)), "courses still in MongoDB after down + up")'
+          echo '--- logs'; docker compose logs api
+      - run: |
+          cd ..; git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add ev; git commit -qm evidence; git push
