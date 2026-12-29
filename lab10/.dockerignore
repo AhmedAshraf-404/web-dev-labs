@@ -1,0 +1,10 @@
+node_modules
+.env
+.git
+.gitignore
+.dockerignore
+Dockerfile
+compose.yaml
+README.md
+screenshots
+*.test.js

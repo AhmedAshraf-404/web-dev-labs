@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lab10/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Docker build check
+        run: docker build -t course-api .
+
+  # Starts the API + MongoDB with Docker Compose and tests the running containers
+  compose:
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab10
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose up --build --detach --wait
+      - run: docker compose ps
+      - run: docker images
+      - name: Seed the database
+        run: docker compose exec -T api node seed.js
+      - name: Health check
+        run: curl -fsS -i --retry 10 --retry-delay 2 --retry-all-errors http://localhost:5000/api/health
+      - name: Read the courses from MongoDB
+        run: curl -fsS http://localhost:5000/api/courses
+      - name: Screenshot of the page served by the container
+        run: google-chrome --headless=new --window-size=1100,1150 --virtual-time-budget=5000 --screenshot=$RUNNER_TEMP/app.png http://localhost:5000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshot
+          path: ${{ runner.temp }}/app.png
+      - run: docker compose logs
+        if: always()
